@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+
+/* Colours sampled from the film: antique temple gold, the emerald beads, the
+   Kanchipuram aubergine silk and the warm sandstone. Everything else stays
+   a deep brown-black. */
+@theme {
+  --color-ink: #120a07;
+  --color-ink-2: #1c110c;
+  --color-ink-3: #281a12;
+  --color-bone: #f5edde;
+  --color-bone-2: #ece1cc;
+  --color-stone: #d9cdb7;
+  --color-mist: #a39280;
+  --color-graphite: #3b2a20;
+  --color-gold: #e0ad45;
+  --color-gold-deep: #8c5a0a;
+  --color-gold-soft: #f3d891;
+  --color-emerald: #0f7152;
+  --color-aubergine: #5d3b6c;
+
+  --font-display: 'Bodoni Moda', 'Didot', 'Bodoni 72', serif;
+  --font-sans: 'Albert Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Martian Mono', ui-monospace, monospace;
+
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 1.5;
+  --text-micro--letter-spacing: 0.14em;
+
+  --ease-silk: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-drawer: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body {
+  background: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* Bodoni at display sizes: high optical size, tight, swashy italics. */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 96;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+}
+.display em,
+.display .it {
+  font-style: italic;
+  letter-spacing: -0.035em;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+/* While the chapter marker is in the header, the menu steps aside */
+html[data-chapter] header nav[aria-label='Primary'] {
+  opacity: 0;
+  pointer-events: none;
+}
+header nav[aria-label='Primary'] {
+  transition: opacity 0.6s var(--ease-silk);
+}
+
+/* One-shot entrances */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  filter: blur(8px);
+  transition:
+    opacity 1.1s var(--ease-silk),
+    transform 1.1s var(--ease-silk),
+    filter 1.1s var(--ease-silk);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+
+/* Gold glint that sweeps across buttons and the wordmark */
+@keyframes glint {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  60%, 100% { transform: translateX(320%) skewX(-18deg); }
+}
+/* In the components layer, so a button's own `absolute` class can override it. */
+@layer components {
+  .glint {
+    position: relative;
+    overflow: hidden;
+  }
+}
+.glint::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(224 173 69 / 0.4), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+.glint:hover::after {
+  animation: glint 1.2s var(--ease-silk);
+}
+
+@keyframes bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+.bump {
+  animation: bump 0.6s var(--ease-silk);
+}
+
+@keyframes loader-line {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { transition: none; opacity: 1; transform: none; filter: none; }
+}
+
+/* Transparent header: halo keeps text legible over any frame */
+.site-header {
+  text-shadow: 0 0 14px rgb(18 10 7 / 0.75), 0 1px 3px rgb(18 10 7 / 0.55);
+  transition: color 0.4s var(--ease-silk);
+}
+.site-header[data-on-light] {
+  color: var(--color-ink);
+  text-shadow: none;
+}
+.site-header[data-on-light] * {
+  color: inherit;
+}
+
+/* Desktop colour grade and jewel-tone gradients */
+@media (min-width: 768px) {
+  #film aside { background: linear-gradient(160deg, #fff8e8, #f7e2b8 50%, #e9c9cf); box-shadow: 0 0 50px rgb(18 10 7 / 0.35); }
+  #set img { filter: saturate(1.15) contrast(1.05); }
+}
+
+/* Headline letters jump under the cursor and ease back, pulling the next one along. */
+.hero-letter { display: inline-block; transition: transform 0.7s var(--ease-silk), color 0.7s; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-letter:hover { transform: translateY(-0.16em) rotate(-7deg) scale(1.08); color: #fff1c4; transition-duration: 0.15s; }
+  .hero-letter:hover + .hero-letter { transform: translateY(-0.07em) rotate(4deg); transition-duration: 0.25s; }
+}
+
+/* The end of the header that rests on a cream product card */
+.site-header[data-card='left'] a[aria-label$=' home'],
+.site-header[data-card='right'] > div > div:last-child * {
+  color: var(--color-ink);
+  text-shadow: none;
+}
+
+/* Jewel-tone light over the film: aubergine and emerald in the corners, clear over the jewel */
+.film-glow {
+  background:
+    radial-gradient(70% 80% at 0% 100%, rgb(78 20 92 / 0.42), transparent 70%),
+    radial-gradient(60% 70% at 100% 0%, rgb(8 104 78 / 0.28), transparent 70%),
+    radial-gradient(60% 70% at 100% 100%, rgb(150 28 62 / 0.3), transparent 70%),
+    radial-gradient(130% 110% at 50% 45%, transparent 55%, rgb(18 6 14 / 0.5));
+}
+
+/* Ivory sheet with a rose-to-jade wash */
+#set {
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgb(214 120 150 / 0.35), transparent 70%),
+    radial-gradient(55% 45% at 0% 55%, rgb(40 150 115 / 0.22), transparent 70%),
+    radial-gradient(70% 45% at 90% 100%, rgb(130 70 160 / 0.24), transparent 70%),
+    linear-gradient(180deg, #fff7e6, #f6e3bd);
+}
+
+/* Liquid-gold headline */
+#film h1 .hero-letter {
+  background: linear-gradient(180deg, #fff3c4 10%, #f0bd55 48%, #c9782f 72%, #f6d27c 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-inline: 0.02em;
+  margin-inline: -0.02em;
+}
