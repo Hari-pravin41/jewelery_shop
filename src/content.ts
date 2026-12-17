@@ -145,7 +145,7 @@ export const closing = {
 
 export const footer = {
   columns: [
-    ['Shop', ['The Temple Collection', 'Earrings', 'Necklaces', 'Waist belts']],
+    ['Shop', ['The Temple Collection', 'Earrings', 'Necklaces', 'Rings', 'Bangles', 'Waist belts']],
     ['Atelier', ['Our artisans', 'Bespoke', 'Care & repairs', 'Book a viewing']],
     ['House', ['Journal', 'Stockists', 'Contact', 'Careers']],
   ] as [string, string[]][],

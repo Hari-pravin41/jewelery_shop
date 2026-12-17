@@ -160,6 +160,9 @@ header nav[aria-label='Primary'] {
 .site-header[data-on-light] {
   color: var(--color-ink);
   text-shadow: none;
+  background: rgb(255 247 230 / 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgb(140 90 10 / 0.18);
 }
 .site-header[data-on-light] * {
   color: inherit;
@@ -211,4 +214,10 @@ header nav[aria-label='Primary'] {
   color: transparent;
   padding-inline: 0.02em;
   margin-inline: -0.02em;
+}
+
+.site-header[data-on-dark] {
+  background: rgb(28 14 16 / 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgb(224 173 69 / 0.22);
 }

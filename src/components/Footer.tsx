@@ -29,6 +29,7 @@ export function Footer() {
                 Request →
               </button>
             </form>
+            <p className="mt-3 text-[12px] text-bone/55">Demo only — your email is not stored or sent.</p>
           </div>
           {footer.columns.map(([title, links], i) => (
             <div key={title} data-reveal style={{'--d': `${(i + 1) * 90}ms`} as CSSProperties} className="md:col-span-2 md:col-start-auto">

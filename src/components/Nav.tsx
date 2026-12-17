@@ -14,9 +14,10 @@ export function Nav({film}: {film: boolean}) {
   const count = bagCount(bag);
   const [bump, setBump] = useState(0);
 
-  // Ink text while the header is over the ivory shop sheet, bone over the film.
+  // Clear over the film; a frosted bar (ivory or dark) once page text scrolls under it.
   useEffect(() => {
     let was = false;
+    let wasDark = false;
     return onFrame(() => {
       const zones = document.querySelectorAll<HTMLElement>('[data-light-zone]');
       let over = false;
@@ -27,6 +28,12 @@ export function Nav({film}: {film: boolean}) {
       if (over !== was) {
         was = over;
         document.querySelector('[data-header]')?.toggleAttribute('data-on-light', over);
+      }
+      const footer = document.querySelector('footer');
+      const dark = !!footer && footer.getBoundingClientRect().top < 36;
+      if (dark !== wasDark) {
+        wasDark = dark;
+        document.querySelector('[data-header]')?.toggleAttribute('data-on-dark', dark);
       }
     });
   }, []);
