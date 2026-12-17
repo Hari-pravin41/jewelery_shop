@@ -46,14 +46,14 @@ export function Footer() {
           ))}
         </div>
 
-        <div data-reveal className="mx-auto mt-[clamp(56px,9vh,104px)] max-w-[760px] pt-6 text-center" aria-hidden>
-          {/* Lower optical size + heavier weight keeps the fine strokes visible. */}
+        {/* Edge-to-edge wordmark: cream Didone hairlines with one italic gold N. */}
+        <div data-reveal className="mt-[clamp(56px,9vh,104px)] pt-6 text-center" aria-hidden>
           <span
             ref={word}
-            className="display inline-block bg-[linear-gradient(180deg,#fff1c4_0%,#f3d891_38%,#e0ad45_70%,#b8801f_100%)] bg-clip-text leading-none whitespace-nowrap text-transparent"
-            style={{fontVariationSettings: "'opsz' 14", fontWeight: 600, letterSpacing: '0.06em'}}
+            className="display inline-block leading-none whitespace-nowrap text-bone"
+            style={{letterSpacing: '0.01em'}}
           >
-            JEWEL <em className="bg-[linear-gradient(180deg,#8ff0c8_0%,#2fbf8f_45%,#0f7152_100%)] bg-clip-text pr-[0.06em] text-transparent">ONE</em>
+            SVAR<em className="text-gold">N</em>A
           </span>
         </div>
 

@@ -1,10 +1,10 @@
 /**
- * All copy lives here. Jewel One is a placeholder concept brand for this demo —
+ * All copy lives here. SVARNA is a placeholder concept brand for this demo —
  * the pieces, prices and specs are invented. Swap names, copy and prices freely.
  */
 
 export const brand = {
-  name: 'JEWEL ONE',
+  name: 'SVARNA',
   collection: 'The Temple Collection',
   tagline: 'Heirloom gold for the sanctum',
 };
@@ -149,7 +149,7 @@ export const footer = {
     ['Atelier', ['Our artisans', 'Bespoke', 'Care & repairs', 'Book a viewing']],
     ['House', ['Journal', 'Stockists', 'Contact', 'Careers']],
   ] as [string, string[]][],
-  concept: 'Jewel One is a concept brand made for a design study. Pieces, prices and imagery are fictional.',
+  concept: 'SVARNA is a concept brand made for a design study. Pieces, prices and imagery are fictional.',
 };
 
 export const formatPrice = (n: number) =>

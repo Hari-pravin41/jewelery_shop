@@ -1,9 +1,9 @@
-# Jewel One — The Temple Collection
+# SVARNA — The Temple Collection
 
 A scroll-driven temple jewellery website built with React, TypeScript, Vite and Tailwind CSS.
 Scrolling plays a 360-frame film on a canvas, with product cards, a shop, a bag and a booking form.
 
-Jewel One is a concept brand: the pieces, prices and imagery are fictional.
+SVARNA is a concept brand: the pieces, prices and imagery are fictional.
 
 ## Run it
 
